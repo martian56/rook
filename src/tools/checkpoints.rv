@@ -77,7 +77,7 @@ fun checkpoint_file(path: str) {
         }
         if content.length() > MAX_SNAPSHOT_BYTES {
             content = ""
-            skipped = "over ${MAX_SNAPSHOT_BYTES / 1024} KiB"
+            skipped = "over ${MAX_SNAPSHOT_BYTES div 1024} KiB"
         }
     }
     STORE.lock.lock()

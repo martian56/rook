@@ -249,9 +249,9 @@ fun _sensitive_ipv4_kind(host: str) -> str {
         if n < 0 {
             return ""
         }
-        let a = n / 16777216
-        let b = (n / 65536) % 256
-        let c = (n / 256) % 256
+        let a = n div 16777216
+        let b = (n div 65536) % 256
+        let c = (n div 256) % 256
         let d = n % 256
         return _sensitive_ipv4_octets(a, b, c, d)
     }
@@ -324,7 +324,7 @@ fun _uint_base(s: str, base: int, max: int) -> int {
         if v < 0 or v >= base {
             return 0 - 1
         }
-        if n > (max - v) / base {
+        if n > (max - v) div base {
             return 0 - 1
         }
         n = n * base + v
@@ -483,9 +483,9 @@ fun _embedded_ipv4_kind(parts: list[str]) -> str {
     if hi < 0 or lo < 0 {
         return ""
     }
-    let a = hi / 256
+    let a = hi div 256
     let b = hi % 256
-    let c = lo / 256
+    let c = lo div 256
     let d = lo % 256
     return _sensitive_ipv4_octets(a, b, c, d)
 }
@@ -890,7 +890,7 @@ fun _unreserved(b: int) -> bool {
 
 fun _hex2(b: int) -> str {
     let digits = "0123456789ABCDEF"
-    let hi = b / 16
+    let hi = b div 16
     let lo = b % 16
     return "%${digits.substring(hi, hi + 1)}${digits.substring(lo, lo + 1)}"
 }

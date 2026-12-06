@@ -90,14 +90,14 @@ fun cost_micros_cached(
         uncached = 0
     }
     let scaled = uncached * p.in_1k * 20 + cache_read * p.in_1k * 2 + cache_write * p.in_1k * 25 + completion * p.out_1k * 20
-    return scaled / 20000
+    return scaled div 20000
 }
 
 // Micro-dollars as "$0.0042" (four decimal places, rounded).
 fun format_usd(micros: int) -> str {
     // Ten-thousandths of a dollar, rounded.
-    let tt = (micros + 50) / 100
-    let whole = tt / 10000
+    let tt = (micros + 50) div 100
+    let whole = tt div 10000
     let frac = tt % 10000
     return "$${whole}.${_pad4(frac)}"
 }
@@ -107,8 +107,8 @@ fun format_tokens(n: int) -> str {
     if n < 1000 {
         return "${n}"
     }
-    let whole = n / 1000
-    let tenths = (n % 1000) / 100
+    let whole = n div 1000
+    let tenths = (n % 1000) div 100
     return "${whole}.${tenths}k"
 }
 
@@ -134,7 +134,7 @@ fun usage_label(
     }
     var label = "${toks} · ${format_usd(micros)}"
     if prompt > 0 {
-        let pct = cache_read * 100 / prompt
+        let pct = cache_read * 100 div prompt
         if pct >= 1 {
             label = "${label} · ${pct}% cached"
         }

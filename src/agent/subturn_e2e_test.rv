@@ -45,13 +45,13 @@ fun sub_scoped_handler(req: Request) -> Response {
 fun serve_sub_read() {
     let app = Server.new()
     app.post("/v1/chat/completions", sub_read_handler)
-    app.listen("127.0.0.1:8463")
+    let _ = app.listen(8463)
 }
 
 fun serve_sub_scoped() {
     let app = Server.new()
     app.post("/v1/chat/completions", sub_scoped_handler)
-    app.listen("127.0.0.1:8464")
+    let _ = app.listen(8464)
 }
 
 fun open_agent(name: str) -> Subagent {

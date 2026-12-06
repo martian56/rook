@@ -47,7 +47,7 @@ fun page_handler(req: Request) -> Response {
 fun serve_page() {
     let app = Server.new()
     app.get("/", page_handler)
-    app.listen("127.0.0.1:8471")
+    let _ = app.listen(8471)
 }
 
 fun test_web_fetch_reads_a_page_as_text() {

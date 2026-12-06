@@ -36,13 +36,13 @@ fun write_handler(req: Request) -> Response {
 fun serve_chat() {
     let app = Server.new()
     app.post("/v1/chat/completions", chat_handler)
-    app.listen("127.0.0.1:8475")
+    let _ = app.listen(8475)
 }
 
 fun serve_write() {
     let app = Server.new()
     app.post("/v1/chat/completions", write_handler)
-    app.listen("127.0.0.1:8476")
+    let _ = app.listen(8476)
 }
 
 fun session(port: int) -> DuskSession {
@@ -184,7 +184,7 @@ fun test_ask_about_empty_selection_explains() {
 fun serve_selection() {
     let app = Server.new()
     app.post("/v1/chat/completions", chat_handler)
-    app.listen("127.0.0.1:8481")
+    let _ = app.listen(8481)
 }
 
 fun test_ask_about_selection_prompts_then_runs() {

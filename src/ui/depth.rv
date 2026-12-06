@@ -126,8 +126,8 @@ fun _nearest_256(r: int, g: int, b: int) -> int {
     let cube = 16 + 36 * ri + 6 * gi + bi
     let cd = _dist(r, g, b, _cube_value(ri), _cube_value(gi), _cube_value(bi))
 
-    let avg = (r + g + b) / 3
-    var step = (avg - 3) / 10
+    let avg = (r + g + b) div 3
+    var step = (avg - 3) div 10
     if step < 0 {
         step = 0
     }

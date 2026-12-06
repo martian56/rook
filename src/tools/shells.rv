@@ -329,7 +329,7 @@ fun shells_list_text() -> str {
         let s = infos[i]
         var state = "exited ${s.code}"
         if s.running {
-            state = "running ${s.runtime_ms / 1000}s"
+            state = "running ${s.runtime_ms div 1000}s"
         }
         if i > 0 {
             out = out.concat("\n")

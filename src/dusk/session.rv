@@ -1094,7 +1094,7 @@ fun char_start(s: str, at: int) -> int {
 
 fun tokens_text(n: int) -> str {
     if n >= 1000 {
-        return "${n / 1000}.${(n % 1000) / 100}k tok"
+        return "${n div 1000}.${(n % 1000) div 100}k tok"
     }
     return "${n} tok"
 }
