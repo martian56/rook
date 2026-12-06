@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.0 - 2026-12-06
+
+- Built with Raven 3.9.0, on plumage 0.6.0, perch 0.6.0, wingspan 0.3.0, magpie 0.6.0 and aviary 0.6.0. Token counts, shell run times, session ages and the budget notice keep printing whole numbers under the new float division.
+
 ## 0.8.2 - 2026-11-24
 
 - Built on plumage 0.5.4, perch 0.5.0, and magpie 0.5.2, the same TUI stack as dusk 0.7.2. Alt with a letter is reported as an Alt key, so it no longer types the letter in the prompt.
