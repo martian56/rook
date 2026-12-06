@@ -24,7 +24,7 @@ fun master_rows() -> int {
 // The rendered height in character rows for a target width.
 fun rendered_height(target_w: int) -> int {
     let tw = _clamp_w(target_w)
-    var tr = tw * master_rows() / MW
+    var tr = tw * master_rows() div MW
     if tr < 1 {
         tr = 1
     }
@@ -127,13 +127,13 @@ fun _avg(
     tph: int,
     mph: int,
 ) -> Option[Color] {
-    let mx0 = tx * MW / tw
-    var mx1 = (tx + 1) * MW / tw
+    let mx0 = tx * MW div tw
+    var mx1 = (tx + 1) * MW div tw
     if mx1 <= mx0 {
         mx1 = mx0 + 1
     }
-    let my0 = tpy * mph / tph
-    var my1 = (tpy + 1) * mph / tph
+    let my0 = tpy * mph div tph
+    var my1 = (tpy + 1) * mph div tph
     if my1 <= my0 {
         my1 = my0 + 1
     }
@@ -143,7 +143,7 @@ fun _avg(
     var n = 0
     var my = my0
     while my < my1 {
-        let cr = my / 2
+        let cr = my div 2
         let half = my - cr * 2
         let row = rows[cr]
         var mx = mx0
@@ -162,7 +162,7 @@ fun _avg(
     if n == 0 {
         return None
     }
-    return Some(Color.Rgb(sr / n, sg / n, sb / n))
+    return Some(Color.Rgb(sr div n, sg div n, sb div n))
 }
 
 fun _cell(buf: Buffer, x: int, y: int, top: Option[Color], bot: Option[Color]) {

@@ -412,7 +412,7 @@ fun _tick(m: Chat) -> Step[Chat] {
                 if spent >= m.budget_micros {
                     m.entries.push(
                         Entry.Notice(
-                            "session cost passed the $${m.budget_micros / 1000000} budget (budget_usd in rook.json)",
+                            "session cost passed the $${m.budget_micros div 1000000} budget (budget_usd in rook.json)",
                         ),
                     )
                     m.budget_warned = true
@@ -1751,7 +1751,9 @@ fun _run(m: Chat, text: str) -> Step[Chat] {
             m.entries.push(Entry.Notice("session: ${m.session_id} · ${m.entries.len()} entries"))
             m.entries.push(Entry.Notice("mcp servers configured: ${configured_count()}"))
             if m.budget_micros > 0 {
-                m.entries.push(Entry.Notice("budget: $${m.budget_micros / 1000000} (budget_usd in rook.json)"))
+                m.entries.push(
+                    Entry.Notice("budget: $${m.budget_micros div 1000000} (budget_usd in rook.json)"),
+                )
             } else {
                 m.entries.push(Entry.Notice("budget: none (set budget_usd in rook.json)"))
             }

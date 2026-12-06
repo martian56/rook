@@ -251,8 +251,8 @@ fun _shell_pane(m: Chat, f: Frame) {
     if h < 5 {
         h = full.h
     }
-    let x = full.x + (full.w - w) / 2
-    let y = full.y + (full.h - h) / 2
+    let x = full.x + (full.w - w) div 2
+    let y = full.y + (full.h - h) div 2
     let area = Rect.new(x, y, w, h)
     f.buf.fill(area, " ", m.theme.dim)
 
@@ -264,7 +264,7 @@ fun _shell_pane(m: Chat, f: Frame) {
         if infos[i].id == m.shells_focus {
             var state = "exit ${infos[i].code}"
             if infos[i].running {
-                state = "running ${infos[i].runtime_ms / 1000}s"
+                state = "running ${infos[i].runtime_ms div 1000}s"
             }
             title = "shell ${m.shells_focus} · ${state} · ${infos[i].command}  (pageup scrolls, esc)"
         }
@@ -322,8 +322,8 @@ fun _shells_panel(m: Chat, f: Frame) {
     if w > full.w - 2 {
         w = full.w - 2
     }
-    let x = full.x + (full.w - w) / 2
-    var y = full.y + (full.h - h) / 2
+    let x = full.x + (full.w - w) div 2
+    var y = full.y + (full.h - h) div 2
     if y < full.y {
         y = full.y
     }
@@ -351,7 +351,7 @@ fun _shells_panel(m: Chat, f: Frame) {
         let s = infos[top + r]
         var state = "exit ${s.code}"
         if s.running {
-            state = "running ${s.runtime_ms / 1000}s"
+            state = "running ${s.runtime_ms div 1000}s"
         }
         while state.length() < 14 {
             state = state.concat(" ")
@@ -396,8 +396,8 @@ fun _sessions_panel(m: Chat, f: Frame) {
     if w > full.w - 2 {
         w = full.w - 2
     }
-    let x = full.x + (full.w - w) / 2
-    var y = full.y + (full.h - h) / 2
+    let x = full.x + (full.w - w) div 2
+    var y = full.y + (full.h - h) div 2
     if y < full.y {
         y = full.y
     }
@@ -491,8 +491,8 @@ fun _help_menu(m: Chat, f: Frame) {
     if w > full.w - 2 {
         w = full.w - 2
     }
-    let x = full.x + (full.w - w) / 2
-    var y = full.y + (full.h - h) / 2
+    let x = full.x + (full.w - w) div 2
+    var y = full.y + (full.h - h) div 2
     if y < full.y {
         y = full.y
     }
@@ -574,8 +574,8 @@ fun _permissions_panel(m: Chat, f: Frame) {
     if w > full.w - 2 {
         w = full.w - 2
     }
-    let x = full.x + (full.w - w) / 2
-    var y = full.y + (full.h - h) / 2
+    let x = full.x + (full.w - w) div 2
+    var y = full.y + (full.h - h) div 2
     if y < full.y {
         y = full.y
     }
@@ -652,8 +652,8 @@ fun _key_modal(m: Chat, f: Frame) {
         w = full.w - 2
     }
     let h = 6
-    let x = full.x + (full.w - w) / 2
-    var y = full.y + (full.h - h) / 2
+    let x = full.x + (full.w - w) div 2
+    var y = full.y + (full.h - h) div 2
     if y < full.y {
         y = full.y
     }
@@ -728,8 +728,8 @@ fun _question(m: Chat, f: Frame) {
     if h > full.h {
         h = full.h
     }
-    let x = full.x + (full.w - w) / 2
-    var y = full.y + (full.h - h) / 2
+    let x = full.x + (full.w - w) div 2
+    var y = full.y + (full.h - h) div 2
     if y < full.y {
         y = full.y
     }
@@ -780,8 +780,8 @@ fun _approval(m: Chat, f: Frame) {
         extra = 12
     }
     let h = 6 + extra
-    let x = full.x + (full.w - w) / 2
-    var y = full.y + (full.h - h) / 2
+    let x = full.x + (full.w - w) div 2
+    var y = full.y + (full.h - h) div 2
     if y < full.y {
         y = full.y
     }
@@ -838,8 +838,8 @@ fun _picker(m: Chat, f: Frame) {
     if w > full.w - 2 {
         w = full.w - 2
     }
-    let x = full.x + (full.w - w) / 2
-    var y = full.y + (full.h - h) / 2
+    let x = full.x + (full.w - w) div 2
+    var y = full.y + (full.h - h) div 2
     if y < full.y {
         y = full.y
     }
@@ -870,17 +870,17 @@ fun _session_age(created: int) -> str {
     if created <= 0 {
         return ""
     }
-    let secs = (now_millis() - created) / 1000
+    let secs = (now_millis() - created) div 1000
     if secs < 60 {
         return "  ·  just now"
     }
     if secs < 3600 {
-        return "  ·  ${secs / 60}m ago"
+        return "  ·  ${secs div 60}m ago"
     }
     if secs < 86400 {
-        return "  ·  ${secs / 3600}h ago"
+        return "  ·  ${secs div 3600}h ago"
     }
-    return "  ·  ${secs / 86400}d ago"
+    return "  ·  ${secs div 86400}d ago"
 }
 
 // A centered modal listing the themes; the highlighted palette is applied
@@ -902,8 +902,8 @@ fun _theme_picker(m: Chat, f: Frame) {
     if w > full.w - 2 {
         w = full.w - 2
     }
-    let x = full.x + (full.w - w) / 2
-    var y = full.y + (full.h - h) / 2
+    let x = full.x + (full.w - w) div 2
+    var y = full.y + (full.h - h) div 2
     if y < full.y {
         y = full.y
     }
@@ -929,7 +929,7 @@ fun _welcome(m: Chat, area: Rect, f: Frame) {
     // width so it is never upscaled. It falls back to the ASCII wordmark when
     // the terminal is too narrow for a legible render.
     let h_budget = area.h - 6
-    let by_h = h_budget * master_width() / master_rows()
+    let by_h = h_budget * master_width() div master_rows()
     var tw = area.w - 2
     if by_h < tw {
         tw = by_h
@@ -938,7 +938,7 @@ fun _welcome(m: Chat, area: Rect, f: Frame) {
         tw = master_width()
     }
     if tw >= 48 {
-        let lx = area.x + (area.w - tw) / 2
+        let lx = area.x + (area.w - tw) div 2
         draw_logo(f.buf, lx, top, tw)
         below = top + rendered_height(tw) + 1
         text_x = lx + 1
@@ -1065,7 +1065,7 @@ fun _thinking_line(m: Chat, area: Rect, f: Frame) {
     let x = f.buf.set_string(area.x + 3, area.y, "${pulse(m.tick)} ${m.word}… ", m.theme.spinner)
     // Elapsed seconds, so a long tool-heavy turn visibly advances instead of
     // sitting on a bare spinner word. Ticks arrive every 45ms.
-    let secs = m.elapsed * 45 / 1000
+    let secs = m.elapsed * 45 div 1000
     f.buf.set_string(x, area.y, "${secs}s (esc to interrupt)", m.theme.dim)
     return
 }
@@ -1146,8 +1146,8 @@ fun _rewind_picker(m: Chat, f: Frame) {
     if w > full.w - 2 {
         w = full.w - 2
     }
-    let x = full.x + (full.w - w) / 2
-    var y = full.y + (full.h - h) / 2
+    let x = full.x + (full.w - w) div 2
+    var y = full.y + (full.h - h) div 2
     if y < full.y {
         y = full.y
     }

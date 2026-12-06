@@ -74,7 +74,7 @@ fun main() {
 fun _serve() {
     let app = Server.new()
     app.post("/v1/chat/completions", _model)
-    app.listen("127.0.0.1:8470")
+    let _ = app.listen(8470)
 }
 
 fun _model(req: Request) -> Response {

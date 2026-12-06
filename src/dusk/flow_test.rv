@@ -51,7 +51,7 @@ fun ask_handler(req: Request) -> Response {
 fun serve(port: int, handler: fun(Request) -> Response) {
     let app = Server.new()
     app.post("/v1/chat/completions", handler)
-    app.listen("127.0.0.1:${port}")
+    let _ = app.listen(port)
 }
 
 fun wait_idle(s: DuskSession) {

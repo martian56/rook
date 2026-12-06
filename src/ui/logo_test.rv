@@ -31,7 +31,7 @@ fun test_logo_paints_half_blocks() {
 fun test_rendered_height_scales_and_caps() {
     // Half width is about half the height, preserving aspect.
     let full = rendered_height(master_width())
-    let half = rendered_height(master_width() / 2)
+    let half = rendered_height(master_width() div 2)
     assert_true(half < full)
     assert_true(half > 0)
     // A target wider than the master is capped, never upscaled.
