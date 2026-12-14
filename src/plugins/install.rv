@@ -55,12 +55,12 @@ fun install_into(plugins_dir: str, url: str, ref: str) -> str {
             return "error: could not restore the previous ${name} plugin: ${recover_error}"
         }
     }
-    var cleanup_error = _remove_tree(staging)
+    var cleanup_error = remove_tree(staging)
     if cleanup_error != "" {
         return "error: could not prepare plugin staging directory: ${cleanup_error}"
     }
     if exists(backup) {
-        cleanup_error = _remove_tree(backup)
+        cleanup_error = remove_tree(backup)
         if cleanup_error != "" {
             return "error: could not prepare plugin backup directory: ${cleanup_error}"
         }
@@ -78,12 +78,12 @@ fun install_into(plugins_dir: str, url: str, ref: str) -> str {
         case Err(e) { Output(code: 0 - 1, stdout: "", stderr: e.message) }
     }
     if out.code != 0 {
-        _remove_tree(staging)
+        remove_tree(staging)
         return "error: git clone failed: ${out.stderr.trim()}"
     }
     let plugin = read_plugin(staging, name)
     if plugin.name == "" {
-        _remove_tree(staging)
+        remove_tree(staging)
         return "error: ${u} has no plugin.json; it is not a rook plugin"
     }
     let lock_error = match write("${staging}/${LOCK}", _lock_json(u, ref.trim(), plugin.version)) {
@@ -91,7 +91,7 @@ fun install_into(plugins_dir: str, url: str, ref: str) -> str {
         case Err(e) { e.message }
     }
     if lock_error != "" {
-        _remove_tree(staging)
+        remove_tree(staging)
         return "error: could not write plugin lock file: ${lock_error}"
     }
 
@@ -99,13 +99,13 @@ fun install_into(plugins_dir: str, url: str, ref: str) -> str {
     if had_target {
         let backup_error = _move_tree(target, backup)
         if backup_error != "" {
-            _remove_tree(staging)
+            remove_tree(staging)
             return "error: could not back up the installed ${name} plugin: ${backup_error}"
         }
     }
     let swap_error = _move_tree(staging, target)
     if swap_error != "" {
-        _remove_tree(staging)
+        remove_tree(staging)
         if not had_target {
             return "error: plugin install failed: ${swap_error}"
         }
@@ -116,7 +116,7 @@ fun install_into(plugins_dir: str, url: str, ref: str) -> str {
         return "error: plugin update failed and the previous plugin was restored: ${swap_error}"
     }
     if had_target {
-        let backup_cleanup_error = _remove_tree(backup)
+        let backup_cleanup_error = remove_tree(backup)
         if backup_cleanup_error != "" {
             return "installed ${plugin.name} ${_display_version(plugin.version)} from ${u}; warning: could not remove backup ${backup}: ${backup_cleanup_error}"
         }
@@ -221,7 +221,7 @@ fun _move_tree(source: str, destination: str) -> str {
 
 // Remove a directory tree. On Windows git leaves read-only pack files that
 // rmdir refuses, so clear the read-only attribute across the tree first.
-fun _remove_tree(path: str) -> str {
+fun remove_tree(path: str) -> str {
     if not exists(path) {
         return ""
     }

@@ -9,8 +9,8 @@ from "./config" import (
     key_needed_with,
     auth_with_key,
     save_key_to_path,
-    _check_rook_json,
-    _attribution_of,
+    check_rook_json,
+    attribution_of,
 )
 from "./catalog" import (
     catalog,
@@ -294,28 +294,28 @@ fun test_key_needed_with_uses_the_given_key() {
 fun test_malformed_rook_json_is_flagged() {
     write("_rook_cfg_bad.json", "{\"model\": ")
     let bad: list[str] = []
-    _check_rook_json("_rook_cfg_bad.json", bad)
+    check_rook_json("_rook_cfg_bad.json", bad)
     assert_true(bad.len() == 1)
     assert_true(bad[0].contains("invalid JSON"))
     remove_file("_rook_cfg_bad.json")
 
     write("_rook_cfg_ok.json", "{\"model\": \"openai/gpt-5.6\"}")
     let ok: list[str] = []
-    _check_rook_json("_rook_cfg_ok.json", ok)
+    check_rook_json("_rook_cfg_ok.json", ok)
     assert_true(ok.len() == 0)
     remove_file("_rook_cfg_ok.json")
 
     // A missing file is not an error.
     let none: list[str] = []
-    _check_rook_json("_rook_cfg_absent.json", none)
+    check_rook_json("_rook_cfg_absent.json", none)
     assert_true(none.len() == 0)
 }
 
 fun test_attribution_flag_parses_from_json() {
     // 0 unset, 1 enabled, 2 disabled.
-    assert_true(_attribution_of("") == 0)
-    assert_true(_attribution_of("{}") == 0)
-    assert_true(_attribution_of("{\"attribution\": true}") == 1)
-    assert_true(_attribution_of("{\"attribution\": false}") == 2)
-    assert_true(_attribution_of("not json") == 0)
+    assert_true(attribution_of("") == 0)
+    assert_true(attribution_of("{}") == 0)
+    assert_true(attribution_of("{\"attribution\": true}") == 1)
+    assert_true(attribution_of("{\"attribution\": false}") == 2)
+    assert_true(attribution_of("not json") == 0)
 }

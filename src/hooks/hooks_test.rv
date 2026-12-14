@@ -11,7 +11,7 @@ from "./hooks" import (
     load_hooks_from_with_project_trust,
     run_pre_tool,
     drain_hook_notices,
-    _shell_launch_error,
+    shell_launch_error,
 )
 
 let CONFIG: str = "{\"pre-tool\": [{\"match\": \"write_file\", \"command\": \"a\", \"fail_closed\": true}, {\"command\": \"b\"}], \"turn-end\": [{\"command\": \"c\"}], \"post-tool\": [{\"match\": \"\", \"command\": \"\"}]}"
@@ -116,18 +116,18 @@ fun test_deliberate_block_message_is_not_a_launch_error() {
     // "access is denied" must be treated as a real block, not a launch failure
     // that fails open and runs the tool anyway.
     assert_eq_str(
-        _shell_launch_error(
+        shell_launch_error(
             Output(code: 1, stdout: "", stderr: "Access is denied: writing here is blocked"),
         ),
         "",
     )
     // A genuinely missing command is still recognized as a launch failure.
     assert_eq_str(
-        _shell_launch_error(Output(code: 127, stdout: "", stderr: "sh: hookcmd: not found")),
+        shell_launch_error(Output(code: 127, stdout: "", stderr: "sh: hookcmd: not found")),
         "command was not found",
     )
     assert_eq_str(
-        _shell_launch_error(
+        shell_launch_error(
             Output(
                 code: 1,
                 stdout: "",

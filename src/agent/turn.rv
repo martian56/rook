@@ -170,7 +170,7 @@ fun run_turn(st: AgentState, model: str, api_key: str, base_url: str) {
                 let spawned_call = call
                 spawn {
                     var result = _dispatch(st, spawned_call, model, api_key, base_url)
-                    st.emit(DisplayEvent.ToolRan(label(spawned_call), _short(result)))
+                    st.emit(DisplayEvent.ToolRan(label(spawned_call), short_result(result)))
                     fanout_results.set(idx, result)
                 }
             } else {
@@ -184,7 +184,7 @@ fun run_turn(st: AgentState, model: str, api_key: str, base_url: str) {
                         result = _run_one(st, call, allowed)
                     }
                 }
-                st.emit(DisplayEvent.ToolRan(label(call), _display(call, result)))
+                st.emit(DisplayEvent.ToolRan(label(call), tool_display(call, result)))
                 fanout_results.set(i, result) if fanout else st.push_tool_result(call.id, call.name, result)
             }
             i = i + 1
@@ -220,7 +220,7 @@ fun run_turn(st: AgentState, model: str, api_key: str, base_url: str) {
             while fanout_results.count() < calls.len() {
                 sleep_millis(20)
             }
-            _push_tool_results(st, calls, fanout_results)
+            push_tool_results(st, calls, fanout_results)
         }
         round = round + 1
     }
@@ -334,7 +334,7 @@ impl ToolResults {
     }
 }
 
-fun _push_tool_results(st: AgentState, calls: list[ToolCall], results: ToolResults) {
+fun push_tool_results(st: AgentState, calls: list[ToolCall], results: ToolResults) {
     var i = 0
     while i < calls.len() {
         st.push_tool_result(calls[i].id, calls[i].name, results.get(i))
@@ -499,13 +499,13 @@ let MAX_SHOWN_OUTPUT = 8000
 
 // The tool row's text: a one-line summary, then the output, which the
 // transcript folds away until expanded (an edit's diff always shows).
-fun _display(call: ToolCall, result: str) -> str {
+fun tool_display(call: ToolCall, result: str) -> str {
     let is_edit = call.name == "write_file" or call.name == "edit_file" or call.name == "multi_edit"
     if is_edit and not result.starts_with("error") {
         // The summary is the first non-blank line; the diff follows it.
         let t = _skip_blank_lines(result)
         let nl = t.index_of("\n")
-        return _short(t) if nl < 0 else "${_short(t)}\n${t.substring(nl + 1, t.length())}"
+        return short_result(t) if nl < 0 else "${short_result(t)}\n${t.substring(nl + 1, t.length())}"
     }
     // Blank lines before the output would leave the summary row empty.
     var body = _skip_blank_lines(result)
@@ -520,7 +520,7 @@ fun _display(call: ToolCall, result: str) -> str {
     if counted != "" {
         return "${counted}\n${body}" if result.trim() != "" else counted
     }
-    return body if result.trim() != "" else _short(result)
+    return body if result.trim() != "" else short_result(result)
 }
 
 fun _is_message(result: str) -> bool {
@@ -577,7 +577,7 @@ fun _skip_blank_lines(s: str) -> str {
 
 // A compact one-liner for the tool bullet: the first non-blank line,
 // clipped to 60 characters.
-fun _short(result: str) -> str {
+fun short_result(result: str) -> str {
     var first = ""
     for line in result.split("\n") {
         if line.trim() != "" {

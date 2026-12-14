@@ -235,7 +235,7 @@ fun _run_with_shell(
 ) -> HookRun {
     let ctx = hook_context(event, agent, tool, args_json)
     return match run_with_input(shell, [flag, hook.command], ctx) {
-        case Ok(out) { HookRun(output: out, launch_error: _shell_launch_error(out)) }
+        case Ok(out) { HookRun(output: out, launch_error: shell_launch_error(out)) }
         case Err(e) {
             HookRun(output: Output(code: 0, stdout: "", stderr: ""), launch_error: e.message)
         }
@@ -253,7 +253,7 @@ fun _run_with_shell(
 // to treat as a launch failure. A generic "access is denied" is dropped: it is
 // a plausible reason string for a guard that is deliberately blocking, and
 // misreading it as a launch failure would let the tool run unguarded.
-fun _shell_launch_error(out: Output) -> str {
+fun shell_launch_error(out: Output) -> str {
     let detail = "${out.stderr}\n${out.stdout}".to_lower()
     if out.code == 127 and detail.contains("not found") {
         return "command was not found"

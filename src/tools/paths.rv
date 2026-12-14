@@ -48,7 +48,7 @@ fun _has_reserved_name(path: str) -> bool {
     let segs = path.split("/")
     var i = 0
     while i < segs.len() {
-        if _is_reserved(segs[i]) {
+        if is_reserved(segs[i]) {
             return true
         }
         i = i + 1
@@ -56,7 +56,7 @@ fun _has_reserved_name(path: str) -> bool {
     return false
 }
 
-fun _is_reserved(seg: str) -> bool {
+fun is_reserved(seg: str) -> bool {
     var stem = seg
     let dot = stem.index_of(".")
     if dot >= 0 {

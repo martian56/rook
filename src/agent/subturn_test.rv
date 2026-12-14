@@ -4,7 +4,7 @@ from std.sync import sleep_millis
 from std.test import assert_true, assert_eq_str
 from "github.com/martian56/aviary/message" import ToolCall
 from "./state" import AgentState
-from "./subturn" import _sub_one_with_hooks
+from "./subturn" import sub_one_with_hooks
 from "../agents/subagents" import Subagent
 from "../tools/permissions" import Verdict
 
@@ -69,7 +69,7 @@ fun ask_permission(call: ToolCall) -> Verdict {
 fun test_subagent_pre_tool_hook_blocks_mutation() {
     reset_hooks()
     let allowed: list[str] = []
-    let result = _sub_one_with_hooks(
+    let result = sub_one_with_hooks(
         AgentState.new(),
         full_agent("worker"),
         call("write_file", "{\"path\":\"_rook_sub_hook_blocked.txt\",\"content\":\"x\"}"),
@@ -90,7 +90,7 @@ fun test_subagent_post_tool_hook_observes_tool_call() {
     reset_hooks()
     write("_rook_sub_hook_read.txt", "observed")
     let allowed: list[str] = []
-    let result = _sub_one_with_hooks(
+    let result = sub_one_with_hooks(
         AgentState.new(),
         full_agent("reader"),
         call("read_file", "{\"path\":\"_rook_sub_hook_read.txt\"}"),
@@ -119,7 +119,7 @@ fun test_subagent_write_approval_shows_and_records_the_preview() {
     let st = AgentState.new()
     let allowed: list[str] = []
     spawn {
-        approval_result = _sub_one_with_hooks(
+        approval_result = sub_one_with_hooks(
             st,
             full_agent("worker"),
             call("write_file", "{\"path\":\"_rook_sub_preview.txt\",\"content\":\"changed\"}"),
@@ -169,7 +169,7 @@ fun test_subagent_mutation_after_an_interrupt_is_denied_without_prompting() {
     let st = AgentState.new()
     st.request_interrupt()
     let allowed: list[str] = []
-    let result = _sub_one_with_hooks(
+    let result = sub_one_with_hooks(
         st,
         full_agent("worker"),
         call("write_file", "{\"path\":\"_rook_sub_interrupted.txt\",\"content\":\"changed\"}"),

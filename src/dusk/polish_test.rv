@@ -11,7 +11,7 @@ from "../testkit" import wait_listening
 from std.test import assert_true, assert_eq_str, assert_eq_int
 from "../tools/shells" import run_background
 from "./session" import DuskSession, char_start, tokens_text
-from "../plugins/install" import _remove_tree
+from "../plugins/install" import remove_tree
 from "./session_test" import session, line
 from "./flow_test" import says, serve, wait_idle
 
@@ -98,7 +98,7 @@ fun test_a_dusk_session_is_saved_and_resumed() {
     assert_eq_int(b.st.messages().len(), 0)
     let _ = set_env("HOME", old_home)
     let _ = set_env("USERPROFILE", old_profile)
-    let _ = _remove_tree("_rook_home_test")
+    let _ = remove_tree("_rook_home_test")
 }
 
 fun test_a_finished_background_shell_reloads_open_files() {

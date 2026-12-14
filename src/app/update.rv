@@ -345,7 +345,7 @@ fun _tick(m: Chat) -> Step[Chat] {
     if m.resuming {
         let restored = take_loaded_session()
         if restored.ready {
-            _apply_loaded(m, restored.id, restored.loaded)
+            apply_loaded(m, restored.id, restored.loaded)
             m.resuming = false
         }
     }
@@ -796,7 +796,7 @@ fun _key(m: Chat, k: Key) -> Step[Chat] {
                     let name = matches[m.slash_sel].name
                     m.entry = TextInput.new()
                     m.slash_sel = 0
-                    return _run(m, "/${name}")
+                    return run_input(m, "/${name}")
                 }
                 case Esc {
                     m.slash_dismissed = true
@@ -1112,7 +1112,7 @@ fun _pick_key(m: Chat, k: Key) -> Step[Chat] {
             if m.catalog.pick_ids.len() > 0 {
                 let err = set_model(m, m.catalog.pick_ids[m.pick_sel])
                 m.picking = false
-                _after_model_set(m)
+                after_model_set(m)
                 if err != "" {
                     m.entries.push(Entry.Notice(err))
                 }
@@ -1232,13 +1232,13 @@ fun _sessions_key(m: Chat, k: Key) -> Step[Chat] {
 fun _resume(m: Chat, id: str) {
     // Read the session off the UI thread; a session file can be hundreds of KB
     // and parsing it inline froze the picker. _tick applies the result when the
-    // read finishes (see _apply_loaded).
+    // read finishes (see apply_loaded).
     m.resuming = true
     begin_load_session(id)
     return
 }
 
-fun _apply_loaded(m: Chat, id: str, loaded: Loaded) {
+fun apply_loaded(m: Chat, id: str, loaded: Loaded) {
     if loaded.error != "" {
         m.entries.push(Entry.Notice(loaded.error))
         return
@@ -1455,7 +1455,7 @@ fun _help_key(m: Chat, k: Key) -> Step[Chat] {
             m.help_open = false
             help_clear()
             if sel >= 0 and sel < visible.len() {
-                return _run(m, "/${visible[sel].name}")
+                return run_input(m, "/${visible[sel].name}")
             }
         }
         case Esc {
@@ -1547,7 +1547,7 @@ fun _key_entry(m: Chat, k: Key) -> Step[Chat] {
 }
 
 // After a model change, open the key entry if the new provider has no key.
-fun _after_model_set(m: Chat) {
+fun after_model_set(m: Chat) {
     if key_needed_with(m.model, m.api_key) {
         _open_key_entry(m)
         m.entries.push(Entry.Notice("model set to ${m.model}; enter its API key below"))
@@ -1591,7 +1591,7 @@ fun _submit(m: Chat) -> Step[Chat] {
     }
     push_history(text)
     m.entry = TextInput.new()
-    return _run(m, text)
+    return run_input(m, text)
 }
 
 fun _note(m: Chat, text: str) -> Step[Chat] {
@@ -1640,7 +1640,7 @@ fun _bang(m: Chat, text: str) -> Step[Chat] {
 
 // Execute one line of input, a command or a message. Split from _submit so
 // the slash menu can run its selection directly.
-fun _run(m: Chat, text: str) -> Step[Chat] {
+fun run_input(m: Chat, text: str) -> Step[Chat] {
     m.scroll_up = 0
 
     match parse_command(text) {
@@ -1680,7 +1680,7 @@ fun _run(m: Chat, text: str) -> Step[Chat] {
         }
         case ModelSet(id) {
             let err = set_model(m, id)
-            _after_model_set(m)
+            after_model_set(m)
             if err != "" {
                 m.entries.push(Entry.Notice(err))
             }

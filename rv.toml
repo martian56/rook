@@ -4,11 +4,11 @@ version = "0.10.0"
 edition = "v3"
 
 [dependencies]
-"github.com/martian56/plumage" = "v0.7.0"
-"github.com/martian56/perch" = "v0.7.0"
-"github.com/martian56/wingspan" = "v0.4.0"
-"github.com/martian56/aviary" = "v0.7.0"
-"github.com/martian56/magpie" = "v0.7.0"
+"github.com/martian56/plumage" = "v0.8.0"
+"github.com/martian56/perch" = "v0.8.0"
+"github.com/martian56/wingspan" = "v0.5.0"
+"github.com/martian56/aviary" = "v0.8.0"
+"github.com/martian56/magpie" = "v0.8.0"
 
 [workspace]
 members = ["evals"]
