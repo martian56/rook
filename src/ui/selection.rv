@@ -107,7 +107,7 @@ fun _slice(s: str, start: int, end: int) -> str {
     if a >= b {
         return ""
     }
-    return s.substring(a, b)
+    return s.byte_slice(a, b)
 }
 
 // The byte offset of display-cell column `col` in `s`, walking whole UTF-8
@@ -116,7 +116,7 @@ fun _slice(s: str, start: int, end: int) -> str {
 fun _col_to_byte(s: str, col: int) -> int {
     var byte = 0
     var cells = 0
-    let n = s.length()
+    let n = s.byte_len()
     while byte < n and cells < col {
         let c = decode(s, byte)
         if c.size == 0 {

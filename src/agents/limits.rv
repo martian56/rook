@@ -10,24 +10,24 @@ import std.string
 // `text` truncated to about `max` bytes, with a labeled marker when it was
 // cut. `source` names where the text came from, e.g. "skill body".
 fun cap_text(text: str, max: int, source: str) -> str {
-    if text.length() <= max {
+    if text.byte_len() <= max {
         return text
     }
-    return "${text.substring(0, _safe_cut(text, max))}\n[truncated: ${source}]"
+    return "${text.byte_slice(0, _safe_cut(text, max))}\n[truncated: ${source}]"
 }
 
 // A one-liner clipped to about `max` bytes with an ellipsis, for index rows
 // (a skill or subagent description) where a newline-marked cap would break the
 // layout.
 fun clip_line(text: str, max: int) -> str {
-    if text.length() <= max {
+    if text.byte_len() <= max {
         return text
     }
-    return "${text.substring(0, _safe_cut(text, max))}…"
+    return "${text.byte_slice(0, _safe_cut(text, max))}…"
 }
 
 // The largest cut point at or below `max` that lands on a UTF-8 character
-// boundary. Raven strings are byte buffers and substring cuts on bytes, so
+// boundary. Raven strings are UTF-8 and byte_slice cuts on bytes, so
 // slicing at `max` blindly can split a multi-byte character and emit invalid
 // text; back off over any trailing continuation bytes first. The caller only
 // invokes this when the text is longer than `max`, so `max` is a valid index.

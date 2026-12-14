@@ -66,10 +66,10 @@ fun memory_from(texts: list[str]) -> str {
 }
 
 fun _cap(t: str) -> str {
-    if t.length() <= MAX_MEMORY_CHARS {
+    if t.byte_len() <= MAX_MEMORY_CHARS {
         return t
     }
-    return "${t.substring(0, safe_cut(t, MAX_MEMORY_CHARS))}\n[truncated]"
+    return "${t.byte_slice(0, safe_cut(t, MAX_MEMORY_CHARS))}\n[truncated]"
 }
 
 fun _home() -> str {

@@ -237,9 +237,9 @@ impl DuskSession {
     // Keep only what the panel can show, so a long session does not grow
     // the copy on every chunk. The model's conversation is untouched.
     fun trim_transcript(self) {
-        if self.transcript.length() > 2 * MAX_TRANSCRIPT {
+        if self.transcript.byte_len() > 2 * MAX_TRANSCRIPT {
             let t = self.transcript
-            self.transcript = t.substring(char_start(t, t.length() - MAX_TRANSCRIPT), t.length())
+            self.transcript = t.byte_slice(char_start(t, t.byte_len() - MAX_TRANSCRIPT), t.byte_len())
         }
     }
 
@@ -961,10 +961,10 @@ impl DuskSession {
         if t == "" {
             return "Ask rook anything about this project. Enter sends, Ctrl+N adds a line, and /help lists commands such as /model, /sessions, and /plan."
         }
-        if t.length() <= MAX_TRANSCRIPT {
+        if t.byte_len() <= MAX_TRANSCRIPT {
             return t
         }
-        let tail = t.substring(char_start(t, t.length() - MAX_TRANSCRIPT), t.length())
+        let tail = t.byte_slice(char_start(t, t.byte_len() - MAX_TRANSCRIPT), t.byte_len())
         let cut = tail.index_of("\n\n")
         return "_(earlier messages hidden)_\n\n" + (tail.substring(cut + 2, tail.length()) if cut >= 0 else tail)
     }
@@ -1086,7 +1086,7 @@ fun changes_files(label: str) -> bool {
 // The byte offset of the first whole character at or after `at`.
 fun char_start(s: str, at: int) -> int {
     var i = max(0, at)
-    while i < s.length() and s.byte_at(i) >= 128 and s.byte_at(i) < 192 {
+    while i < s.byte_len() and s.byte_at(i) >= 128 and s.byte_at(i) < 192 {
         i += 1
     }
     return i

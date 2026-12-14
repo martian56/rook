@@ -23,10 +23,10 @@ fun read_file(path: str) -> str {
 }
 
 fun cap_read(s: str) -> str {
-    if s.length() <= MAX_READ {
+    if s.byte_len() <= MAX_READ {
         return s
     }
-    var cut = s.substring(0, MAX_READ).last_index_of("\n")
+    var cut = s.byte_slice(0, MAX_READ).byte_last_index_of("\n")
     if cut <= 0 {
         // No newline to cut at: back off to a UTF-8 character boundary.
         cut = MAX_READ
@@ -34,8 +34,8 @@ fun cap_read(s: str) -> str {
             cut -= 1
         }
     }
-    let shown_lines = s.substring(0, cut).split("\n").len()
-    return "${s.substring(0, cut)}\n... (truncated: first ${shown_lines} lines, ${cut} of ${s.length()} bytes; use grep or run_command with sed to read further)"
+    let shown_lines = s.byte_slice(0, cut).split("\n").len()
+    return "${s.byte_slice(0, cut)}\n... (truncated: first ${shown_lines} lines, ${cut} of ${s.byte_len()} bytes; use grep or run_command with sed to read further)"
 }
 
 fun list_dir(path: str) -> str {
@@ -55,7 +55,7 @@ fun write_file(path: str, content: str) -> str {
         return r.error
     }
     checkpoint_file(r.path)
-    return _write_result(r.path, content, "wrote ${content.length()} bytes to ${r.path}")
+    return _write_result(r.path, content, "wrote ${content.byte_len()} bytes to ${r.path}")
 }
 
 // How many non-overlapping times `needle` occurs in `haystack`. An empty

@@ -131,31 +131,31 @@ fun _fetch_into(f: Fetch, url: str, headers: str) {
 
 fun _url_host(url: str) -> str {
     var rest = url.trim()
-    let scheme = rest.index_of("://")
+    let scheme = rest.byte_index_of("://")
     if scheme >= 0 {
-        rest = rest.substring(scheme + 3, rest.length())
+        rest = rest.byte_slice(scheme + 3, rest.byte_len())
     }
     let sep = _first_url_separator(rest)
     if sep >= 0 {
-        rest = rest.substring(0, sep)
+        rest = rest.byte_slice(0, sep)
     }
     let at = _last_byte(rest, 64)
     if at >= 0 {
-        rest = rest.substring(at + 1, rest.length())
+        rest = rest.byte_slice(at + 1, rest.byte_len())
     }
     rest = rest.trim()
     if rest.starts_with("[") {
-        let close = rest.index_of("]")
+        let close = rest.byte_index_of("]")
         if close > 1 {
-            return _strip_trailing_dots(rest.substring(1, close).to_lower())
+            return _strip_trailing_dots(rest.byte_slice(1, close).to_lower())
         }
         return ""
     }
-    let colon = rest.index_of(":")
+    let colon = rest.byte_index_of(":")
     if colon >= 0 {
-        let tail = rest.substring(colon + 1, rest.length())
-        if tail.index_of(":") < 0 {
-            rest = rest.substring(0, colon)
+        let tail = rest.byte_slice(colon + 1, rest.byte_len())
+        if tail.byte_index_of(":") < 0 {
+            rest = rest.byte_slice(0, colon)
         }
     }
     return _strip_trailing_dots(rest.to_lower())
@@ -164,7 +164,7 @@ fun _url_host(url: str) -> str {
 fun _first_url_separator(s: str) -> int {
     var best = 0 - 1
     var i = 0
-    while i < s.length() {
+    while i < s.byte_len() {
         let b = s.byte_at(i)
         if b == 47 or b == 63 or b == 35 {
             if best < 0 {
@@ -179,7 +179,7 @@ fun _first_url_separator(s: str) -> int {
 fun _last_byte(s: str, needle: int) -> int {
     var last = 0 - 1
     var i = 0
-    while i < s.length() {
+    while i < s.byte_len() {
         if s.byte_at(i) == needle {
             last = i
         }
@@ -190,8 +190,8 @@ fun _last_byte(s: str, needle: int) -> int {
 
 fun _strip_trailing_dots(host: str) -> str {
     var h = host.trim()
-    while h.ends_with(".") and h.length() > 0 {
-        h = h.substring(0, h.length() - 1)
+    while h.ends_with(".") and h.byte_len() > 0 {
+        h = h.byte_slice(0, h.byte_len() - 1)
     }
     return h
 }
@@ -310,7 +310,7 @@ fun _ipv4_piece(s: str, max: int) -> int {
         return 0 - 1
     }
     var base = 10
-    if t.length() > 1 and t.starts_with("0") {
+    if t.byte_len() > 1 and t.starts_with("0") {
         base = 8
     }
     return _uint_base(t, base, max)
@@ -319,7 +319,7 @@ fun _ipv4_piece(s: str, max: int) -> int {
 fun _uint_base(s: str, base: int, max: int) -> int {
     var n = 0
     var i = 0
-    while i < s.length() {
+    while i < s.byte_len() {
         let v = s.byte_at(i) - 48
         if v < 0 or v >= base {
             return 0 - 1
@@ -389,11 +389,11 @@ fun _expand_ipv6(host: str) -> list[str] {
         return empty
     }
     var out: list[str] = []
-    let dbl = host.index_of("::")
+    let dbl = host.byte_index_of("::")
     if dbl >= 0 {
-        let before = host.substring(0, dbl)
-        let after = host.substring(dbl + 2, host.length())
-        if after.index_of("::") >= 0 or before.ends_with(":") or after.starts_with(":") {
+        let before = host.byte_slice(0, dbl)
+        let after = host.byte_slice(dbl + 2, host.byte_len())
+        if after.byte_index_of("::") >= 0 or before.ends_with(":") or after.starts_with(":") {
             return empty
         }
         let left = _hextets(before)
@@ -491,25 +491,25 @@ fun _embedded_ipv4_kind(parts: list[str]) -> str {
 }
 
 fun _strip_ipv6_zone(host: str) -> str {
-    let pct = host.index_of("%")
+    let pct = host.byte_index_of("%")
     if pct < 0 {
         return host
     }
-    return host.substring(0, pct)
+    return host.byte_slice(0, pct)
 }
 
 fun _first_hextet(host: str) -> str {
-    let colon = host.index_of(":")
+    let colon = host.byte_index_of(":")
     if colon < 0 {
         return ""
     }
-    return host.substring(0, colon)
+    return host.byte_slice(0, colon)
 }
 
 fun _after_last_colon(host: str) -> str {
     var last = 0 - 1
     var i = 0
-    while i < host.length() {
+    while i < host.byte_len() {
         if host.byte_at(i) == 58 {
             last = i
         }
@@ -518,7 +518,7 @@ fun _after_last_colon(host: str) -> str {
     if last < 0 {
         return host
     }
-    return host.substring(last + 1, host.length())
+    return host.byte_slice(last + 1, host.byte_len())
 }
 
 fun _is_expanded_loopback_ipv6(host: str) -> bool {
@@ -556,7 +556,7 @@ fun _is_zero_hextet(s: str) -> bool {
         return true
     }
     var i = 0
-    while i < s.length() {
+    while i < s.byte_len() {
         if s.byte_at(i) != 48 {
             return false
         }
@@ -567,12 +567,12 @@ fun _is_zero_hextet(s: str) -> bool {
 
 fun _hex_int(s: str) -> int {
     let t = s.trim()
-    if t == "" or t.length() > 4 {
+    if t == "" or t.byte_len() > 4 {
         return 0 - 1
     }
     var n = 0
     var i = 0
-    while i < t.length() {
+    while i < t.byte_len() {
         let v = _hexval(t.byte_at(i))
         if v < 0 {
             return 0 - 1
@@ -585,7 +585,7 @@ fun _hex_int(s: str) -> int {
 
 fun _all_digits(s: str) -> bool {
     var i = 0
-    while i < s.length() {
+    while i < s.byte_len() {
         let b = s.byte_at(i)
         if b < 48 or b > 57 {
             return false
@@ -607,7 +607,7 @@ fun _readable(resp: HttpResponse) -> str {
     if body == "" {
         return "(empty page)"
     }
-    if body.length() > MAX_TEXT {
+    if body.byte_len() > MAX_TEXT {
         return "${body.substring(0, MAX_TEXT)}\n… (truncated)"
     }
     return body
@@ -654,28 +654,28 @@ fun parse_ddg(html: str) -> str {
     let out: list[str] = []
     var s = html
     while out.len() < MAX_RESULTS {
-        let m = s.index_of("result__a")
+        let m = s.byte_index_of("result__a")
         if m < 0 {
             break
         }
-        s = s.substring(m, s.length())
-        let h = s.index_of("href=\"")
+        s = s.byte_slice(m, s.byte_len())
+        let h = s.byte_index_of("href=\"")
         if h < 0 {
             break
         }
-        let after = s.substring(h + 6, s.length())
-        let end = after.index_of("\"")
+        let after = s.byte_slice(h + 6, s.byte_len())
+        let end = after.byte_index_of("\"")
         if end < 0 {
             break
         }
-        let url = _ddg_url(after.substring(0, end))
+        let url = _ddg_url(after.byte_slice(0, end))
         var title = ""
-        let gt = after.index_of(">")
+        let gt = after.byte_index_of(">")
         if gt >= 0 {
-            let t = after.substring(gt + 1, after.length())
-            let lt = t.index_of("<")
+            let t = after.byte_slice(gt + 1, after.byte_len())
+            let lt = t.byte_index_of("<")
             if lt >= 0 {
-                title = _decode_entities(_strip_tags(t.substring(0, lt))).trim()
+                title = _decode_entities(_strip_tags(t.byte_slice(0, lt))).trim()
             }
         }
         if url != "" {
@@ -701,12 +701,12 @@ fun parse_ddg(html: str) -> str {
 
 fun _ddg_url(raw: str) -> str {
     let key = "uddg="
-    let at = raw.index_of(key)
+    let at = raw.byte_index_of(key)
     if at >= 0 {
-        var rest = raw.substring(at + key.length(), raw.length())
-        let amp = rest.index_of("&")
+        var rest = raw.byte_slice(at + key.byte_len(), raw.byte_len())
+        let amp = rest.byte_index_of("&")
         if amp >= 0 {
-            rest = rest.substring(0, amp)
+            rest = rest.byte_slice(0, amp)
         }
         return _url_decode(rest)
     }
@@ -718,8 +718,8 @@ fun _ddg_url(raw: str) -> str {
 
 fun _looks_like_html(body: str) -> bool {
     var head = body
-    if head.length() > 400 {
-        head = head.substring(0, 400)
+    if head.byte_len() > 400 {
+        head = head.byte_slice(0, 400)
     }
     let l = head.to_lower()
     return l.contains("<html") or l.contains("<!doctype html") or l.contains("<body") or l.contains(
@@ -735,30 +735,26 @@ fun _remove_block(s: str, open: str, close: str) -> str {
     while true {
         let a = _find_from(s, open, from)
         if a < 0 {
-            kept.push(s.substring(from, s.length()))
+            kept.push(s.byte_slice(from, s.byte_len()))
             break
         }
-        kept.push(s.substring(from, a))
+        kept.push(s.byte_slice(from, a))
         let b = _find_from(s, close, a)
         if b < 0 {
             break
         }
-        from = b + close.length()
+        from = b + close.byte_len()
     }
     return "".join(kept)
 }
 
 // The first index of `needle` at or after `start`, or -1.
 fun _find_from(s: str, needle: str, start: int) -> int {
-    let last = s.length() - needle.length()
-    var i = start
-    while i <= last {
-        if s.matches_at(needle, i) {
-            return i
-        }
-        i = i + 1
+    if start > s.byte_len() {
+        return -1
     }
-    return -1
+    let i = s.byte_slice(start, s.byte_len()).byte_index_of(needle)
+    return i if i < 0 else start + i
 }
 
 // Text outside `<...>` tags, copied as whole runs.
@@ -767,12 +763,12 @@ fun _strip_tags(s: str) -> str {
     var depth = 0
     var start = 0
     var i = 0
-    let n = s.length()
+    let n = s.byte_len()
     while i < n {
         let c = s.byte_at(i)
         if c == 60 {
             if depth == 0 and i > start {
-                kept.push(s.substring(start, i))
+                kept.push(s.byte_slice(start, i))
             }
             depth = depth + 1
         } else if c == 62 and depth > 0 {
@@ -784,7 +780,7 @@ fun _strip_tags(s: str) -> str {
         i = i + 1
     }
     if depth == 0 and start < n {
-        kept.push(s.substring(start, n))
+        kept.push(s.byte_slice(start, n))
     }
     return "".join(kept)
 }
@@ -817,7 +813,7 @@ fun _squeeze(s: str) -> str {
     var out = ""
     var prev_space = false
     var i = 0
-    while i < s.length() {
+    while i < s.byte_len() {
         let c = s.byte_at(i)
         let is_space = c == 32 or c == 9
         if is_space {
@@ -826,7 +822,7 @@ fun _squeeze(s: str) -> str {
             }
             prev_space = true
         } else {
-            out = out.concat(s.substring(i, i + 1))
+            out = out.concat(s.byte_slice(i, i + 1))
             prev_space = false
         }
         i = i + 1
@@ -837,10 +833,10 @@ fun _squeeze(s: str) -> str {
 fun _url_encode(s: str) -> str {
     var out = ""
     var i = 0
-    while i < s.length() {
+    while i < s.byte_len() {
         let b = s.byte_at(i)
         if _unreserved(b) {
-            out = out.concat(s.substring(i, i + 1))
+            out = out.concat(s.byte_slice(i, i + 1))
         } else {
             out = out.concat(_hex2(b))
         }
@@ -852,23 +848,23 @@ fun _url_encode(s: str) -> str {
 fun _url_decode(s: str) -> str {
     var out = ""
     var i = 0
-    while i < s.length() {
+    while i < s.byte_len() {
         let c = s.byte_at(i)
-        if c == 37 and i + 2 < s.length() {
+        if c == 37 and i + 2 < s.byte_len() {
             let hi = _hexval(s.byte_at(i + 1))
             let lo = _hexval(s.byte_at(i + 2))
             if hi >= 0 and lo >= 0 {
                 out = out.concat(__str_from_byte(hi * 16 + lo))
                 i = i + 3
             } else {
-                out = out.concat(s.substring(i, i + 1))
+                out = out.concat(s.byte_slice(i, i + 1))
                 i = i + 1
             }
         } else if c == 43 {
             out = out.concat(" ")
             i = i + 1
         } else {
-            out = out.concat(s.substring(i, i + 1))
+            out = out.concat(s.byte_slice(i, i + 1))
             i = i + 1
         }
     }

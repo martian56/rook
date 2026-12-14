@@ -29,8 +29,8 @@ fun current_mention(input: str) -> Mention {
     }
     // Must begin a word: at the start, or after whitespace.
     if at > 0 {
-        let b = input.byte_at(at - 1)
-        if b != 32 and b != 9 and b != 10 {
+        let b = input.char_at(at - 1)
+        if b != " " and b != "\t" and b != "\n" {
             return Mention(active: false, at: 0, query: "")
         }
     }
@@ -296,13 +296,13 @@ fun _read_capped(path: str) -> str {
 fun _subsequence(q: str, s: str) -> bool {
     var qi = 0
     var si = 0
-    while qi < q.length() and si < s.length() {
+    while qi < q.byte_len() and si < s.byte_len() {
         if q.byte_at(qi) == s.byte_at(si) {
             qi = qi + 1
         }
         si = si + 1
     }
-    return qi >= q.length()
+    return qi >= q.byte_len()
 }
 
 fun _basename(path: str) -> str {
