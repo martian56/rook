@@ -470,15 +470,15 @@ fun _json_str(text: str, key: str) -> str {
 // global ~/.config/rook/rook.json.
 fun rook_json_errors() -> list[str] {
     let out: list[str] = []
-    _check_rook_json("rook.json", out)
+    check_rook_json("rook.json", out)
     let h = _home()
     if h != "" {
-        _check_rook_json("${h}/.config/rook/rook.json", out)
+        check_rook_json("${h}/.config/rook/rook.json", out)
     }
     return out
 }
 
-fun _check_rook_json(path: str, out: list[str]) {
+fun check_rook_json(path: str, out: list[str]) {
     let text = _read_opt(path)
     if text.trim() == "" {
         return
@@ -645,13 +645,13 @@ fun debug_log(line: str) {
 // "attribution": false in ./rook.json (or the global rook.json) turns it
 // off for repositories whose conventions forbid it.
 fun attribution_enabled() -> bool {
-    let proj = _attribution_of(_read_opt("rook.json"))
+    let proj = attribution_of(_read_opt("rook.json"))
     if proj != 0 {
         return proj == 1
     }
     let h = _home()
     if h != "" {
-        let glob = _attribution_of(_read_opt("${h}/.config/rook/rook.json"))
+        let glob = attribution_of(_read_opt("${h}/.config/rook/rook.json"))
         if glob != 0 {
             return glob == 1
         }
@@ -661,7 +661,7 @@ fun attribution_enabled() -> bool {
 
 // 0 unset, 1 enabled, 2 disabled. Split out and importable so the parsing
 // is testable without touching real config files.
-fun _attribution_of(text: str) -> int {
+fun attribution_of(text: str) -> int {
     if text == "" {
         return 0
     }

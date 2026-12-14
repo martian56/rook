@@ -7,9 +7,9 @@ from "./model" import Chat, chat_init
 from "./update" import (
     apply_events,
     chat_update,
-    _apply_loaded,
-    _run,
-    _after_model_set,
+    apply_loaded,
+    run_input,
+    after_model_set,
     ensure_catalog,
     refresh_pick,
 )
@@ -182,12 +182,12 @@ fun test_the_dispatch_row_lands_after_the_collapsed_block() {
 
 fun test_resume_error_is_a_notice() {
     // Resume now reads off the UI thread and _tick applies the result, so the
-    // notice-on-error path lives in _apply_loaded. Feed it a failed load
+    // notice-on-error path lives in apply_loaded. Feed it a failed load
     // directly (a missing id resolves to an error without a heavy read).
     let m = chat_init()
     m.entries.push(Entry.UserMsg("keep this"))
     let failed = load_session("no-such-session-id")
-    _apply_loaded(m, "no-such-session-id", failed)
+    apply_loaded(m, "no-such-session-id", failed)
     assert_eq_str(tags(m), "|u|n")
 }
 
@@ -195,7 +195,7 @@ fun test_text_only_model_selection_warns_without_reverting() {
     let m = chat_init()
     let selected = "openrouter/perceptron/perceptron-mk1"
     m.model = selected
-    _after_model_set(m)
+    after_model_set(m)
     assert_eq_str(m.model, selected)
     assert_true(m.entries.len() >= 2)
     let warning = notice_text(m.entries[m.entries.len() - 1])
@@ -243,13 +243,13 @@ fun test_active_ticks_preserve_mouse_wheel_scroll() {
 fun test_starting_a_new_command_returns_to_live_tail() {
     let m = chat_init()
     m.scroll_up = 12
-    let updated = _run(m, "/plan").model
+    let updated = run_input(m, "/plan").model
     assert_true(updated.scroll_up == 0)
 }
 
 fun test_malformed_mcp_prompt_arguments_are_visible() {
     let m = chat_init()
-    let updated = _run(m, "/mcp prompt docs summarize query=\"unterminated").model
+    let updated = run_input(m, "/mcp prompt docs summarize query=\"unterminated").model
     assert_true(updated.entries.len() == 2)
     match updated.entries[1] {
         case Notice(text) { assert_true(text.contains("unterminated")) }

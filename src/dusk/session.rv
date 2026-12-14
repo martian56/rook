@@ -102,7 +102,7 @@ impl Wire {
 
     fun lines(self) -> list[str] {
         self.lock.lock()
-        let out = self.written.copy()
+        let out = self.written.to_list()
         self.lock.unlock()
         return out
     }
@@ -293,7 +293,7 @@ impl DuskSession {
         save_session_async(
             self.session_id,
             self.model,
-            self.entries.copy(),
+            self.entries.to_list(),
             self.st.messages(),
             prompt_tokens,
             completion_tokens,

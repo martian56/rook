@@ -142,7 +142,7 @@ fun run_subagent(
 // read-only tools, and gate mutating ones through the parent's approval
 // prompt (labeled with the agent's name so the user knows who is asking).
 fun _sub_one(st: AgentState, agent: Subagent, call: ToolCall, allowed: list[str]) -> str {
-    return _sub_one_with_hooks(
+    return sub_one_with_hooks(
         st,
         agent,
         call,
@@ -153,7 +153,7 @@ fun _sub_one(st: AgentState, agent: Subagent, call: ToolCall, allowed: list[str]
     )
 }
 
-fun _sub_one_with_hooks(
+fun sub_one_with_hooks(
     st: AgentState,
     agent: Subagent,
     call: ToolCall,
