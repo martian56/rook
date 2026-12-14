@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.11.0 - 2026-12-15
+
+- Built with Raven 3.12.0, on plumage 0.8.0, perch 0.8.0, wingspan 0.5.0, magpie 0.8.0 and aviary 0.8.0. Internal helpers that tests share across modules have public names now that a leading underscore makes a name private to its module. No behavior changes.
+
 ## 0.10.0 - 2026-12-14
 
 - Built with Raven 3.11.0, on plumage 0.7.0, perch 0.7.0, wingspan 0.4.0, magpie 0.7.0 and aviary 0.7.0. Raven strings now count characters, so every byte cap and byte offset (tool output, skill, memory and MCP caps, session titles, file reads, shell output, mouse selection, and the web tool's URL host, tag stripping and percent coding) uses the byte methods. Non-ASCII text is cut on character boundaries and fetched pages stay within their byte limit.
