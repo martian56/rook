@@ -119,7 +119,7 @@ fun _valid_env_name(name: str) -> bool {
         return false
     }
     var i = 1
-    while i < name.length() {
+    while i < name.byte_len() {
         if not _env_rest(name.byte_at(i)) {
             return false
         }

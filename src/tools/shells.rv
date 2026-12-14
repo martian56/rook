@@ -177,7 +177,7 @@ fun _prune(keep: int) {
     i = 0
     while i < STORE.shells.len() {
         let s = STORE.shells[i]
-        if done > keep and s.done and s.read_pos >= s.output.length() {
+        if done > keep and s.done and s.read_pos >= s.output.byte_len() {
             done = done - 1
         } else {
             out.push(s)
@@ -245,7 +245,7 @@ fun shells_snapshot() -> list[ShellInfo] {
                 running: not s.done,
                 code: s.code,
                 runtime_ms: now - s.started_ms,
-                output_len: s.output.length(),
+                output_len: s.output.byte_len(),
             ),
         )
         i = i + 1
@@ -276,7 +276,7 @@ fun _await_first_output(id: int) {
             return
         }
         let s = STORE.shells[at]
-        let quiet_fresh = s.read_pos == 0 and s.output.length() == 0 and not s.done
+        let quiet_fresh = s.read_pos == 0 and s.output.byte_len() == 0 and not s.done
         STORE.lock.unlock()
         if not quiet_fresh {
             return
@@ -304,15 +304,15 @@ fun read_shell(id_text: str) -> str {
         return "error: no shell ${id}; list_shells shows what exists"
     }
     let s = STORE.shells[at]
-    var fresh = s.output.substring(s.read_pos, s.output.length())
-    s.read_pos = s.output.length()
+    var fresh = s.output.byte_slice(s.read_pos, s.output.byte_len())
+    s.read_pos = s.output.byte_len()
     let head = _status_line(s)
     STORE.lock.unlock()
     if fresh == "" {
         return "${head}\n(no new output)"
     }
-    if fresh.length() > MAX_READ {
-        fresh = "… (${fresh.length() - MAX_READ} bytes skipped)\n${fresh.substring(fresh.length() - MAX_READ, fresh.length())}"
+    if fresh.byte_len() > MAX_READ {
+        fresh = "… (${fresh.byte_len() - MAX_READ} bytes skipped)\n${fresh.byte_slice(fresh.byte_len() - MAX_READ, fresh.byte_len())}"
     }
     return "${head}\n${fresh}"
 }
@@ -392,15 +392,15 @@ class Capped {
 }
 
 fun cap_output(output: str, read_pos: int, max: int) -> Capped {
-    if output.length() <= max {
+    if output.byte_len() <= max {
         return Capped(output: output, read_pos: read_pos)
     }
-    let cut = output.length() - max
+    let cut = output.byte_len() - max
     var pos = read_pos - cut
     if pos < 0 {
         pos = 0
     }
-    return Capped(output: output.substring(cut, output.length()), read_pos: pos)
+    return Capped(output: output.byte_slice(cut, output.byte_len()), read_pos: pos)
 }
 
 fun _status_line(s: BgShell) -> str {
@@ -446,8 +446,8 @@ fun shell_tail_at(id: int, max_chars: int) -> str {
         return ""
     }
     var out = STORE.shells[at].output
-    if out.length() > max_chars {
-        out = out.substring(out.length() - max_chars, out.length())
+    if out.byte_len() > max_chars {
+        out = out.byte_slice(out.byte_len() - max_chars, out.byte_len())
     }
     STORE.lock.unlock()
     return out
@@ -463,7 +463,7 @@ fun shells_note() -> str {
     var i = 0
     while i < STORE.shells.len() {
         let s = STORE.shells[i]
-        let unread = s.output.length() - s.read_pos
+        let unread = s.output.byte_len() - s.read_pos
         if unread > 0 {
             var state = "exited ${s.code}"
             if not s.done {

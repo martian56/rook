@@ -509,8 +509,8 @@ fun _display(call: ToolCall, result: str) -> str {
     }
     // Blank lines before the output would leave the summary row empty.
     var body = _skip_blank_lines(result)
-    if body.length() > MAX_SHOWN_OUTPUT {
-        body = body.substring(0, _char_floor(body, MAX_SHOWN_OUTPUT)) + "\n…"
+    if body.byte_len() > MAX_SHOWN_OUTPUT {
+        body = body.byte_slice(0, _char_floor(body, MAX_SHOWN_OUTPUT)) + "\n…"
     }
     // Errors, refusals, and empty findings are not output to count.
     if result.starts_with("error") or _is_message(result) {
@@ -557,7 +557,7 @@ fun _count_summary(name: str, result: str) -> str {
 }
 
 fun _char_floor(s: str, at: int) -> int {
-    var i = min(at, s.length())
+    var i = min(at, s.byte_len())
     while i > 0 and s.byte_at(i) >= 128 and s.byte_at(i) < 192 {
         i -= 1
     }

@@ -75,7 +75,7 @@ fun checkpoint_file(path: str) {
                 skipped = "unreadable: ${e.message()}"
             }
         }
-        if content.length() > MAX_SNAPSHOT_BYTES {
+        if content.byte_len() > MAX_SNAPSHOT_BYTES {
             content = ""
             skipped = "over ${MAX_SNAPSHOT_BYTES div 1024} KiB"
         }

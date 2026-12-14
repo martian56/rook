@@ -141,7 +141,7 @@ fun valid_plugin_name(name: str) -> bool {
         return false
     }
     var i = 0
-    while i < n.length() {
+    while i < n.byte_len() {
         if not _plugin_name_byte(n.byte_at(i)) {
             return false
         }
@@ -181,7 +181,7 @@ fun _windows_reserved(name: str) -> bool {
     if base == "con" or base == "prn" or base == "aux" or base == "nul" {
         return true
     }
-    if base.length() == 4 and (base.starts_with("com") or base.starts_with("lpt")) {
+    if base.byte_len() == 4 and (base.starts_with("com") or base.starts_with("lpt")) {
         let d = base.byte_at(3)
         return d >= 49 and d <= 57
     }
