@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.0 - 2026-12-14
+
+- Built with Raven 3.11.0, on plumage 0.7.0, perch 0.7.0, wingspan 0.4.0, magpie 0.7.0 and aviary 0.7.0. Raven strings now count characters, so every byte cap and byte offset (tool output, skill, memory and MCP caps, session titles, file reads, shell output, mouse selection, and the web tool's URL host, tag stripping and percent coding) uses the byte methods. Non-ASCII text is cut on character boundaries and fetched pages stay within their byte limit.
+
 ## 0.9.0 - 2026-12-06
 
 - Built with Raven 3.9.0, on plumage 0.6.0, perch 0.6.0, wingspan 0.3.0, magpie 0.6.0 and aviary 0.6.0. Token counts, shell run times, session ages and the budget notice keep printing whole numbers under the new float division.
