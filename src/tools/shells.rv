@@ -312,7 +312,7 @@ fun read_shell(id_text: str) -> str {
         return "${head}\n(no new output)"
     }
     if fresh.byte_len() > MAX_READ {
-        fresh = "… (${fresh.length() - MAX_READ} bytes skipped)\n${fresh.substring(fresh.length() - MAX_READ, fresh.length())}"
+        fresh = "… (${fresh.byte_len() - MAX_READ} bytes skipped)\n${fresh.byte_slice(fresh.byte_len() - MAX_READ, fresh.byte_len())}"
     }
     return "${head}\n${fresh}"
 }

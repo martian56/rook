@@ -8,6 +8,7 @@ import std.string
 from std.http import request_with_timeout, HttpResponse
 from std.sync import Mutex, sleep_millis
 from "github.com/martian56/aviary/request" import CancelToken
+from "../agents/limits" import safe_cut
 
 let TIMEOUT_MS: int = 15000
 let MAX_TEXT: int = 6000
@@ -608,7 +609,7 @@ fun _readable(resp: HttpResponse) -> str {
         return "(empty page)"
     }
     if body.byte_len() > MAX_TEXT {
-        return "${body.substring(0, MAX_TEXT)}\n… (truncated)"
+        return "${body.byte_slice(0, safe_cut(body, MAX_TEXT))}\n… (truncated)"
     }
     return body
 }
@@ -750,11 +751,20 @@ fun _remove_block(s: str, open: str, close: str) -> str {
 
 // The first index of `needle` at or after `start`, or -1.
 fun _find_from(s: str, needle: str, start: int) -> int {
-    if start > s.byte_len() {
-        return -1
+    let m = needle.byte_len()
+    let last = s.byte_len() - m
+    var i = max(0, start)
+    while i <= last {
+        var j = 0
+        while j < m and s.byte_at(i + j) == needle.byte_at(j) {
+            j = j + 1
+        }
+        if j == m {
+            return i
+        }
+        i = i + 1
     }
-    let i = s.byte_slice(start, s.byte_len()).byte_index_of(needle)
-    return i if i < 0 else start + i
+    return -1
 }
 
 // Text outside `<...>` tags, copied as whole runs.
