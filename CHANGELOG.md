@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.12.0 - 2026-12-15
+
+- Built with Raven 3.13.0, on plumage 0.9.0, perch 0.9.0, wingspan 0.6.0, magpie 0.9.0 and aviary 0.9.0. No behavior changes.
+
 ## 0.11.0 - 2026-12-15
 
 - Built with Raven 3.12.0, on plumage 0.8.0, perch 0.8.0, wingspan 0.5.0, magpie 0.8.0 and aviary 0.8.0. Internal helpers that tests share across modules have public names now that a leading underscore makes a name private to its module. No behavior changes.
