@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.13.0 - 2026-12-16
+
+- Built with Raven 3.14.0, on plumage 0.10.0, perch 0.10.0, wingspan 0.7.0, magpie 0.10.0 and aviary 0.10.0.
+- Tool file paths keep U+00A0 and other Unicode spaces. Raven 3.14 `trim` strips them, which made a path ending in a no-break space resolve to a different file; paths now lose ASCII whitespace only.
+
 ## 0.12.0 - 2026-12-15
 
 - Built with Raven 3.13.0, on plumage 0.9.0, perch 0.9.0, wingspan 0.6.0, magpie 0.9.0 and aviary 0.9.0. No behavior changes.
