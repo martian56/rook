@@ -13,7 +13,7 @@ class ResolvedPath {
 }
 
 fun resolve_path(raw: str, fallback: str) -> ResolvedPath {
-    var input = raw.trim()
+    var input = _trim_ascii(raw)
     if input == "" {
         input = fallback
     }
@@ -78,12 +78,28 @@ fun display_path(raw: str, fallback: str) -> str {
     if not r.ok {
         return raw
     }
-    let cleaned = raw.trim().replace("\\", "/")
+    let cleaned = _trim_ascii(raw).replace("\\", "/")
     if cleaned == "" or cleaned == r.path {
         return r.path
     }
     return "${raw} -> ${r.path}"
 }
+
+// Strip ASCII whitespace only. U+00A0 and other Unicode spaces can be part
+// of a file name, and dropping them would point a tool at another file.
+fun _trim_ascii(s: str) -> str {
+    var a = 0
+    var b = s.byte_len()
+    while a < b and _ascii_space(s.byte_at(a)) {
+        a += 1
+    }
+    while b > a and _ascii_space(s.byte_at(b - 1)) {
+        b -= 1
+    }
+    return s.byte_slice(a, b)
+}
+
+fun _ascii_space(b: int) -> bool = b == 32 or (b >= 9 and b <= 13)
 
 fun _err(message: str) -> ResolvedPath {
     return ResolvedPath(ok: false, path: "", error: "error: ${message}")
