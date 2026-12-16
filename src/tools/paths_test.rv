@@ -40,3 +40,7 @@ fun test_resolve_path_uses_fallback() {
 fun test_display_path_shows_normalized_form() {
     assert_eq_str(display_path("src\\app/../main.rv", ""), "src\\app/../main.rv -> src/main.rv")
 }
+
+fun test_resolve_path_keeps_a_trailing_no_break_space() {
+    assert_eq_str(resolve_path("  notes.txt\u{a0} ", "").path, "notes.txt\u{a0}")
+}
