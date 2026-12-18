@@ -2,30 +2,30 @@ version = 2
 
 [[package]]
 source = "github.com/martian56/aviary"
-version = "v0.11.0"
-commit = "abf1568154679e6b231e900f40a1ca5eda0dc874"
-hash = "sha256:d73b3184df0eb917f6f6f4397d813f73ffbc2f1b98c6793aa07675f86328a968"
+version = "v0.12.0"
+commit = "77d6c25a5c9d8bf60899877ccbb3c39288a629ed"
+hash = "sha256:8650c9c151fbabbd331e4b230967bea475f47a10d4d62721cb8abfa5dfa64fbc"
 
 [[package]]
 source = "github.com/martian56/magpie"
-version = "v0.11.0"
-commit = "a8c5aa3d7a8a9e324f0ae30e7c8038586a415200"
-hash = "sha256:3b68970f280d84f65bcce8ecdb30712d378692cf332e2884cdfa85ad7b2759df"
+version = "v0.12.0"
+commit = "1803e1646dfd080ba741fa98dd08afd6366d037d"
+hash = "sha256:8c3438c6697fcba995d0a73a92cd93fbb149a493f0bb79a3e6348b1f0bbb2439"
 
 [[package]]
 source = "github.com/martian56/perch"
-version = "v0.11.0"
-commit = "e06ea84818321be9561a2e5bbdcad125ff26bb24"
-hash = "sha256:78084a08fb146f76f5a745bca7aaa737994675b6b2cf4a58cd0e600ecd9c70b1"
+version = "v0.12.0"
+commit = "7d0f04af572ebe5cba6c012c88b6bbf71d8fe4bb"
+hash = "sha256:8f07eda6905cb375d96536fa255b64beb04df290151a6fe79dd14546b50575b8"
 
 [[package]]
 source = "github.com/martian56/plumage"
-version = "v0.11.0"
-commit = "50b47a5b91d5ce8bf9628a012b89943c185e206b"
-hash = "sha256:5d4aa4c81ec3330e8e3237bfd646305ce584a5e36ecd13a91dd4f0bb6e125f39"
+version = "v0.12.0"
+commit = "19f2dd91705dd7327702239fa7a478bcbbef03af"
+hash = "sha256:ea9c45506077ccc0e61a8659d2fe1d9a38ee9fe5afa024ddafba89bc2662db1b"
 
 [[package]]
 source = "github.com/martian56/wingspan"
-version = "v0.8.0"
-commit = "b67c6df64dd6016ec23ba21bc1a7099e5346bcfe"
-hash = "sha256:8e4ccf5e596c1ac42a57df93ea7bca3563b89966c514540784e7906a47e923f3"
+version = "v0.9.0"
+commit = "6e8b511c44c3f405cef35c46f82eaaace252b76d"
+hash = "sha256:52e08b125efa6ebcbf3cee87b43c0cbb4f4ed8b3b1dc0c5b3be2cd491d47993d"
