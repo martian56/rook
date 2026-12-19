@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.16.0 - 2026-12-19
+
+- Built with Raven 3.19.0, on plumage 0.13.0, perch 0.13.0, wingspan 0.10.0, magpie 0.13.0 and aviary 0.13.0. No behavior changes.
+
 ## 0.15.0 - 2026-12-18
 
 - Built with Raven 3.16.0, on plumage 0.12.0, perch 0.12.0, wingspan 0.9.0, magpie 0.12.0 and aviary 0.12.0. No behavior changes.
